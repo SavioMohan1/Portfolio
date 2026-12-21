@@ -24,8 +24,10 @@ export default function Universe() {
     }
     canvas.addEventListener("webglcontextlost", lost);
     canvas.addEventListener("webglcontextrestored", begin);
-    begin();
+    // Let the opening copy paint before allocating WebGL resources.
+    const pending = window.setTimeout(begin, 350);
     return () => {
+      clearTimeout(pending);
       disposed = true;
       stop();
       canvas.removeEventListener("webglcontextlost", lost);

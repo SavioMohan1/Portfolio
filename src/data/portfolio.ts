@@ -119,8 +119,8 @@ export const profile = {
   resumePdf:
     "https://drive.google.com/file/d/1je8nkGsRXz3m37mqVf2AXAjmOAC2-G-2/view?usp=drivesdk",
   portrait: {
-    src: base + "assets/savio.jpg",
-    srcSet: base + "assets/savio.jpg 413w",
+    src: base + "assets/savio.webp",
+    srcSet: base + "assets/savio.webp 413w",
     alt: "Portrait of Savio Mohan",
   },
   interests: ["Data engineering", "Automation", "Applied AI"],

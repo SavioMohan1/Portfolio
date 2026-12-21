@@ -13,8 +13,8 @@ function random(i: number) {
   return x - Math.floor(x);
 }
 function terrain(gl: WebGL2RenderingContext) {
-  const cols = 260,
-    rows = 100;
+  const cols = 170,
+    rows = 68;
   const points = new Float32Array(cols * rows * 3),
     indices = new Uint32Array((cols - 1) * (rows - 1) * 6);
   const mix = (a: number, b: number, f: number) => a + (b - a) * f;
@@ -69,6 +69,7 @@ export function run(canvas: HTMLCanvasElement) {
   const context = canvas.getContext("webgl2", {
     alpha: false,
     antialias: false,
+    powerPreference: "low-power",
   });
   if (!context) return;
   const gl = context;
@@ -119,12 +120,22 @@ export function run(canvas: HTMLCanvasElement) {
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
   const root = canvas.parentElement!;
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  // Give the foreground priority on slower GPUs. Keep a stable cadence
+  // independent of whether the display refreshes at 60, 90 or 120 Hz.
+  let scrollingUntil = 0;
+  const scrolling = () => { scrollingUntil = performance.now() + 140; };
+  window.addEventListener("scroll", scrolling, { passive: true });
+  let deadline = 0;
+  let interval = 1000 / 30;
+  let expensiveFrames = 0;
   let t = 0,
     last = 0,
     raf = 0,
     visible = false;
   function start() {
     cancelAnimationFrame(raf);
+    deadline = 0;
+    last = 0;
     if (visible && !document.hidden) raf = requestAnimationFrame(paint);
   }
   const observer = new IntersectionObserver(
@@ -139,13 +150,20 @@ export function run(canvas: HTMLCanvasElement) {
     const dt = Math.min(0.08, (now - last) / 1000);
     const paused = motion.matches;
     if (!paused) raf = requestAnimationFrame(paint);
-    if (!paused && dt < (innerWidth < 700 ? 0.064 : 0.039)) return;
+    if (!paused && now + 0.8 < deadline) return;
+    if (!paused && last && now > scrollingUntil && interval < 50) {
+      expensiveFrames = dt > 0.05 ? expensiveFrames + 1 : Math.max(0, expensiveFrames - 1);
+      if (expensiveFrames >= 5) interval = 1000 / 15;
+    }
+    const cadence = now < scrollingUntil ? 1000 / 15 : interval;
+    deadline = now - deadline > cadence ? now + cadence : deadline + cadence;
     last = now;
     if (!paused) t += dt;
+    const budget = (innerWidth < 700 ? 185000 : 365000) * (interval > 50 ? 0.65 : 1);
     const scale = Math.min(
       devicePixelRatio,
       1.5,
-      Math.sqrt(720000 / (root.clientWidth * root.clientHeight)),
+      Math.sqrt(budget / (root.clientWidth * root.clientHeight)),
     );
     const w = Math.round(root.clientWidth * scale),
       h = Math.round(root.clientHeight * scale);
@@ -173,7 +191,7 @@ export function run(canvas: HTMLCanvasElement) {
         gl.drawElements(gl.TRIANGLES, mesh.count, gl.UNSIGNED_INT, 0);
       }
     }
-    canvas.classList.add("ready");
+    if (!canvas.classList.contains("ready")) canvas.classList.add("ready");
   }
   const resize = new ResizeObserver(start);
   resize.observe(root);
@@ -182,6 +200,7 @@ export function run(canvas: HTMLCanvasElement) {
   document.addEventListener("visibilitychange", start);
   return () => {
     cancelAnimationFrame(raf);
+    window.removeEventListener("scroll", scrolling);
     observer.disconnect();
     resize.disconnect();
 

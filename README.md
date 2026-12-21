@@ -21,7 +21,7 @@ After building, run npm test for the Chrome interaction tests. Run node inspect.
 
 The fixed background in src/universe uses the previous Orbit renderer. The planet stays at viewport center, with 12% opacity on the scene. Its surface rotation is 0.24 radians per second. Reduced motion renders a still, and the CSS planet is the fallback when WebGL2 is unavailable.
 
-The 12 original AI illustrations in public/assets/covers.png are a single sheet. src/components/Cover.tsx maps each decorative illustration to its card using an SVG viewport. They are conceptual artwork. The portrait is Savio’s original photograph.
+The 12 original AI illustrations in public/assets/covers.webp are a single sheet. src/components/Cover.tsx maps each decorative illustration to its card using an SVG viewport. They are conceptual artwork. The portrait is Savio’s original photograph.
 
 Run node visual-test.mjs after the build to test the opening credit, background position, animation and reduced motion, and illustrated sections. The script uses a temporary Chrome instance with SwiftShader enabled for testing on port 4187.
 

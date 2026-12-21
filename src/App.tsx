@@ -30,7 +30,6 @@ import Skills from "./components/Skills";
 import Achievements from "./components/Achievements";
 import ResumeSection from "./components/ResumeViewer";
 import FinalCTA from "./components/FinalCTA";
-import { EASE } from "./components/fx";
 
 // Overlays are only needed on demand — split them out of the first load.
 const PlayIntro = lazy(() => import("./components/PlayIntro"));
@@ -142,11 +141,7 @@ function Series() {
       </AnimatePresence>
 
       {stage === "home" && (
-        <motion.div
-          initial={{ opacity: 0, scale: 1.03, filter: "blur(10px)" }}
-          animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-          transition={{ duration: 1, ease: EASE }}
-        >
+        <>
           <Navbar order={order} profileId={profileId} onSwitch={pickProfile} />
           <main>
             <Hero
@@ -167,7 +162,7 @@ function Series() {
             ))}
             <FinalCTA onReplay={() => setStage("opening")} />
           </main>
-        </motion.div>
+        </>
       )}
 
       <Suspense fallback={null}>

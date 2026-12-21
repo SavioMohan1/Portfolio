@@ -1,51 +1,24 @@
-import { useEffect, useSyncExternalStore, type RefObject } from 'react';
+import { motionValue, useMotionValueEvent, useScroll } from 'framer-motion';
+import type { RefObject } from 'react';
 
-/**
- * Tracks how much of each section the visitor has actually watched (0–1),
- * so the "Continue Exploring" progress bars reflect real viewing, not fake numbers.
- */
-const progress: Record<string, number> = {};
-const listeners = new Set<() => void>();
-let snapshot = { ...progress };
+// Keep progress across profile changes. Updating the bar directly avoids
+// rendering the entire Continue Exploring rail on every scroll event.
+const watched = new Map<string, ReturnType<typeof motionValue<number>>>();
 
-function set(id: string, value: number) {
-  if ((progress[id] ?? 0) >= value) return;
-  progress[id] = value;
-  snapshot = { ...progress };
-  listeners.forEach((l) => l());
+export function watchProgress(id: string) {
+  let value = watched.get(id);
+  if (!value) {
+    value = motionValue(0.04);
+    watched.set(id, value);
+  }
+  return value;
 }
 
-export function useWatchProgress() {
-  return useSyncExternalStore(
-    (cb) => {
-      listeners.add(cb);
-      return () => listeners.delete(cb);
-    },
-    () => snapshot,
-    () => snapshot,
-  );
+export function useTrackProgress(id: string, ref: RefObject<HTMLElement>) {
+  const watchedPortion = watchProgress(id);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end 0.75'] });
+  useMotionValueEvent(scrollYProgress, 'change', value => {
+    if (value > watchedPortion.get()) watchedPortion.set(value);
+  });
 }
 
-export function useTrackProgress(id: string, ref: RefObject<HTMLElement | null>) {
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    let raf = 0;
-    const measure = () => {
-      raf = 0;
-      const r = el.getBoundingClientRect();
-      const vh = window.innerHeight;
-      const seen = (vh - r.top) / (r.height + vh * 0.25);
-      set(id, Math.min(1, Math.max(0, seen)));
-    };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(measure);
-    };
-    measure();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      cancelAnimationFrame(raf);
-    };
-  }, [id, ref]);
-}

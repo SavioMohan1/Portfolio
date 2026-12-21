@@ -5,20 +5,18 @@ import { ProjectArt } from "./Poster";
 
 export default function ProjectCard({
   project,
-  index,
   onOpen,
 }: {
   project: Project;
-  index: number;
   onOpen: () => void;
 }) {
   return (
     <motion.article
       className="w-[84vw] shrink-0 snap-start sm:w-[62vw] lg:w-[46vw] xl:w-[42vw]"
-      initial={{ opacity: 0, y: 40, filter: "blur(10px)" }}
-      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "0px -10% 0px 0px" }}
-      transition={{ duration: 0.9, delay: index * 0.08, ease: EASE }}
+      transition={{ duration: 0.48, ease: EASE }}
     >
       <Tilt max={5} className="group rounded-2xl">
         <div

@@ -27,7 +27,7 @@ try {
   await p
     .getByText("A Savio's Original", { exact: true })
     .waitFor({ timeout: 3500 });
-  await p.waitForTimeout(980);
+  await p.waitForTimeout(560);
   const snap = async (name) =>
     p.screenshot({ path: "checks/" + name + ".png" });
   await snap("studio");

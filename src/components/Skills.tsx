@@ -79,7 +79,7 @@ export default function Skills() {
               initial="hidden"
               animate="show"
               exit="exit"
-              transition={{ staggerChildren: 0.05 }}
+              transition={{ staggerChildren: 0.028 }}
             >
               <motion.p
                 className="mb-5 text-sm text-mist"
@@ -116,25 +116,24 @@ function SkillCard({ skill, hue }: { skill: Skill; hue: string }) {
   return (
     <motion.button
       type="button"
-      onHoverStart={() => setHover(true)}
-      onHoverEnd={() => setHover(false)}
+      onPointerEnter={e => {if (e.pointerType === "mouse") setHover(true)}}
+      onPointerLeave={() => setHover(false)}
       onClick={() => {
         setPinned(!pinned);
         setHover(false);
       }}
       aria-expanded={open}
       variants={{
-        hidden: { opacity: 0, y: 24, scale: 0.94, filter: "blur(6px)" },
+        hidden: { opacity: 0, y: 24, scale: 0.94 },
         show: {
           opacity: 1,
           y: 0,
           scale: 1,
-          filter: "blur(0px)",
           transition: { duration: 0.55, ease: EASE },
         },
         exit: { opacity: 0, y: -12, transition: { duration: 0.2 } },
       }}
-      whileHover={{ y: -6 }}
+      whileHover={{ y: -3 }}
       className="group relative flex min-h-[148px] flex-col overflow-hidden rounded-xl bg-ink-2 p-4 text-left ring-1 ring-white/10 transition-shadow duration-500 hover:ring-white/20"
       style={{
         boxShadow: open
@@ -175,19 +174,17 @@ function SkillCard({ skill, hue }: { skill: Skill; hue: string }) {
           </span>
         )}
       </span>
-      <AnimatePresence initial={false}>
-        {open && evidence && (
-          <motion.span
-            className="relative mt-2 block text-[11px] leading-snug text-mist"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
-          >
-            {evidence.join(" · ")}
-          </motion.span>
-        )}
-      </AnimatePresence>
+      {evidence && (
+        <motion.span
+          className="relative mt-2 block text-[11px] leading-snug text-mist"
+          initial={false}
+          aria-hidden={!open}
+          animate={{ opacity: open ? 1 : 0, y: open ? 0 : 4 }}
+          transition={{ duration: 0.18 }}
+        >
+          {evidence.join(" · ")}
+        </motion.span>
+      )}
     </motion.button>
   );
 }

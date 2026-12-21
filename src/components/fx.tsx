@@ -91,8 +91,8 @@ export function RevealText({ text, className = '', delay = 0, as = 'span' }: { t
           <motion.span
             className="inline-block"
             variants={{
-              hidden: { y: '105%', opacity: 0, filter: 'blur(8px)' },
-              show: { y: '0%', opacity: 1, filter: 'blur(0px)', transition: { duration: 0.9, ease: EASE } },
+              hidden: { y: '105%', opacity: 0 },
+              show: { y: '0%', opacity: 1, transition: { duration: 0.9, ease: EASE } },
             }}
           >
             {w}
@@ -136,7 +136,7 @@ export function Particles({ count = 46, color = '199,156,255', className = '' }:
     if (!canvas || reduced) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
     let w = 0;
     let h = 0;
     const resize = () => {
@@ -164,7 +164,11 @@ export function Particles({ count = 46, color = '199,156,255', className = '' }:
     let running = false;
     let last = performance.now();
     const tick = (now: number) => {
-      const dt = Math.min(50, now - last);
+      if (now - last < 31) {
+        raf = requestAnimationFrame(tick);
+        return;
+      }
+      const dt = Math.min(64, now - last);
       last = now;
       ctx.clearRect(0, 0, w, h);
       for (const d of dots) {

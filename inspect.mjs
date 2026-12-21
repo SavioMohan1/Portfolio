@@ -24,11 +24,11 @@ try {
         await p.screenshot({ path: "checks/" + name + width + ".png" });
       };
       await p.goto("http://localhost:4185/Portfolio/");
-      await snap("opening", 6350);
+      await snap("opening", 3350);
       await p.keyboard.press("Enter");
-      await snap("profiles", 1900);
+      await snap("profiles", 1200);
       const bounds = await p
-        .locator('button img[src$="savio.jpg"]')
+        .locator('button img[src$="savio.webp"]')
         .first()
         .evaluate((img) => {
           const a = img.getBoundingClientRect(),
@@ -50,7 +50,7 @@ try {
         .getByRole("button", { name: /Savio/i })
         .first()
         .click({ timeout: 4000 });
-      await snap("home", 3600);
+      await snap("home", 2200);
       console.log(
         width,
         await p.evaluate(() => [

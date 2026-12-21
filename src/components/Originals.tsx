@@ -123,11 +123,10 @@ function PinnedOriginals({ onOpen }: { onOpen: (p: Project) => void }) {
           data-cursor="drag"
         >
           <Intro />
-          {projects.map((p, i) => (
+          {projects.map((p) => (
             <ProjectCard
               key={p.id}
               project={p}
-              index={i}
               onOpen={() => onOpen(p)}
             />
           ))}
@@ -162,11 +161,10 @@ function RailOriginals({ onOpen }: { onOpen: (p: Project) => void }) {
         viewport={{ once: true }}
         transition={{ duration: 0.9, ease: EASE }}
       >
-        {projects.map((p, i) => (
+        {projects.map((p) => (
           <ProjectCard
             key={p.id}
             project={p}
-            index={i}
             onOpen={() => onOpen(p)}
           />
         ))}

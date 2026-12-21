@@ -41,7 +41,7 @@ export function Cover({
         preserveAspectRatio="xMidYMid slice"
       >
         <image
-          href={import.meta.env.BASE_URL + "assets/covers.png"}
+          href={import.meta.env.BASE_URL + "assets/covers.webp"}
           width="300"
           height="400"
           preserveAspectRatio="none"

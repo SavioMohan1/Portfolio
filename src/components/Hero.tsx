@@ -21,15 +21,14 @@ import { SeriesMark } from "./Poster";
 
 const container = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.09, delayChildren: 0.25 } },
+  show: { transition: { staggerChildren: 0.055, delayChildren: 0.06 } },
 };
 const item = {
-  hidden: { opacity: 0, y: 28, filter: "blur(10px)" },
+  hidden: { opacity: 0, y: 28 },
   show: {
     opacity: 1,
     y: 0,
-    filter: "blur(0px)",
-    transition: { duration: 0.9, ease: EASE },
+    transition: { duration: 0.55, ease: EASE },
   },
 };
 
@@ -132,9 +131,9 @@ export default function Hero({
             x: imgShiftX,
             transformPerspective: 1200,
           }}
-          initial={{ clipPath: "inset(100% -30% -10% -30%)", opacity: 0 }}
-          animate={{ clipPath: "inset(-30% -30% -10% -30%)", opacity: 1 }}
-          transition={{ duration: 1.6, ease: EASE, delay: 0.1 }}
+          initial={{ y: 40, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.85, ease: EASE }}
         >
           {/* rim light ring */}
           <div
@@ -321,9 +320,9 @@ function FloatChip({
     <motion.div
       className={`glass absolute hidden rounded-xl px-4 py-2.5 lg:block ${pos}`}
       style={{ x, y }}
-      initial={{ opacity: 0, filter: "blur(6px)" }}
-      animate={{ opacity: 1, filter: "blur(0px)" }}
-      transition={{ duration: 0.9, delay: 1.2 + index * 0.18, ease: EASE }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.55, delay: 0.46 + index * 0.08, ease: EASE }}
     >
       <Details id={id} />
       <motion.div

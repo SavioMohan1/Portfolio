@@ -2,7 +2,7 @@ import { Cover,sectionArt } from "./Cover";
 import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { sectionMeta, type SectionId } from '../data/portfolio';
-import { useWatchProgress } from '../hooks/sectionProgress';
+import { watchProgress } from '../hooks/sectionProgress';
 import { useSmoothScroll } from '../hooks/smoothScroll';
 import { useFinePointer } from '../hooks/useMedia';
 import { EASE, RevealText } from './fx';
@@ -11,7 +11,6 @@ import { RailButtons } from './Rail';
 
 
 export default function ContinueWatching({ order }: { order: SectionId[] }) {
-  const progress = useWatchProgress();
   const { scrollTo } = useSmoothScroll();
   const fine = useFinePointer();
   const [hovered, setHovered] = useState<number | null>(null);
@@ -27,7 +26,6 @@ export default function ContinueWatching({ order }: { order: SectionId[] }) {
         <div ref={rail} className="rail gutter flex snap-x snap-mandatory gap-3 overflow-x-auto py-8 sm:gap-4" data-cursor={fine ? undefined : 'drag'}>
           {order.map((id, i) => {
             const meta = sectionMeta[id];
-            const p = progress[id] ?? 0;
             const shift = fine && hovered !== null && hovered !== i ? (i < hovered ? -14 : 14) : 0;
             return (
               <motion.button
@@ -40,8 +38,8 @@ export default function ContinueWatching({ order }: { order: SectionId[] }) {
                 onFocus={() => setHovered(i)}
                 onBlur={() => setHovered(null)}
                 className="group relative aspect-video w-[72vw] shrink-0 snap-start overflow-visible text-left sm:w-[42vw] md:w-[30vw] lg:w-[22vw]"
-                initial={{ opacity: 0, y: 40, filter: 'blur(8px)' }}
-                whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-5% 0px' }}
                 animate={{ x: shift, scale: fine && hovered === i ? 1.08 : 1, zIndex: hovered === i ? 10 : 1 }}
                 transition={{ duration: 0.5, ease: EASE, delay: 0 }}
@@ -66,7 +64,7 @@ export default function ContinueWatching({ order }: { order: SectionId[] }) {
                   </span>
                 </div>
                 <div className="mt-2 h-[3px] w-full overflow-hidden rounded bg-white/15">
-                  <motion.div className="h-full origin-left bg-amethyst" animate={{ scaleX: Math.max(0.04, p) }} transition={{ duration: 0.6 }} />
+                  <motion.div className="h-full origin-left bg-amethyst" style={{ scaleX: watchProgress(id) }} />
                 </div>
               </motion.button>
             );

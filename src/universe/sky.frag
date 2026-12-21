@@ -8,7 +8,7 @@ uniform sampler2D grain;
 float n(vec2 p){return texture(grain,(p+.5)/256.).r;}
 float fb(vec2 p){
  float a=.52,s=0.;
- for(int i=0;i<6;i++){s+=a*n(p);p=mat2(1.65,1.23,-1.23,1.65)*p;a*=.49;}
+ for(int i=0;i<5;i++){s+=a*n(p);p=mat2(1.65,1.23,-1.23,1.65)*p;a*=.49;}
  return s;
 }
 float hash(vec2 p){vec3 q=fract(p.xyx*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
@@ -53,6 +53,7 @@ void main(){
  float side=max(0.,dot(v/max(r,.001),light));
  float flare=length(v-light);
  sky+=vec3(.96,.78,1.)*(.3*exp(-flare*3.)+.67*exp(-flare*14.));
+ if (r<1.005) {
  float z=sqrt(max(0.,1.-r*r));
  vec3 normal=vec3(v,z);
  float lon=atan(normal.x,normal.z)+.24*t;
@@ -65,6 +66,7 @@ void main(){
  planet+=vec3(.61,.43,1.)*pow(1.-z,3.)*(.36+side);
  planet+=vec3(.25,.12,.38)*pow(max(0.,-v.y),3.);
  sky=mix(planet,sky,smoothstep(.995,1.005,r));
+ }
  sky+=vec3(.8,.65,1.)*(.23+side)*exp(-abs(r-1.)*83.);
  sky+=vec3(.72,.47,.97)*exp(-abs(r-1.)*13.)*(.12+side);
  // Intersect the sightline with a tilted annulus. Its back half hides behind the sphere.
