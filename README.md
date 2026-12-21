@@ -26,3 +26,7 @@ The 12 original AI illustrations in public/assets/covers.png are a single sheet.
 Run node visual-test.mjs after the build to test the opening credit, background position, animation and reduced motion, and illustrated sections. The script uses a temporary Chrome instance with SwiftShader enabled for testing on port 4187.
 
 Run node detail-test.mjs to check detail sheets, keyboard dismissal, skill toggles, social links and closing layout at three widths on port 4189.
+
+## Publishing
+
+The main branch checks the production build. GitHub Pages publishes from the root of gh-pages. After testing, copy the contents of dist to that branch and update 404.html from index.html. Keep .nojekyll and any legacy public links.
