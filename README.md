@@ -1,6 +1,6 @@
 # Savio Mohan — The Series
 
-This local adaptation uses [Sushmita Dasari’s Portfolio Series](https://github.com/Sushmitadasari/Portfolio_series) at commit d2dcf73ad8137e2da9189724de24e9982e2e15ca. The source repository did not include a license file at that commit. Confirm reuse terms with the author before public distribution.
+A cinematic, interactive portfolio for Savio Mohan. Choose a viewer profile to explore his experience, projects, and skills in a different order.
 
 ## Run locally
 
